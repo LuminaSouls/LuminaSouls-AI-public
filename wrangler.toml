@@ -1,0 +1,27 @@
+name = "luminasouls-ai"
+main = "src/index.js"
+compatibility_date = "2026-10-01"
+
+[vars]
+ADMIN_EMAILS = "support@luminasouls.xyz"
+AUTH_ON = "1"
+TG_USERNAME = "LuminaSoulsAI_bot"
+# Secrets (set with `wrangler secret put`, never commit): GEMINI_API_KEY, RESEND_API_KEY, TG_SECRET, VIP_USERS, XBOTS_KEY
+
+[[durable_objects.bindings]]
+name = "AUTH"
+class_name = "AuthStore"
+
+[[kv_namespaces]]
+binding = "IMAGES"
+id = "REPLACE_WITH_YOUR_KV_NAMESPACE_ID"
+
+[[rules]]
+type = "Data"
+globs = ["**/*.webp", "**/*.png"]
+fallthrough = true
+
+[[rules]]
+type = "Text"
+globs = ["**/*.html"]
+fallthrough = true
